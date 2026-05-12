@@ -119,6 +119,7 @@ button.submit{
   color:green;
   border-radius:10px;
   display:none;
+  text-align:center;
 }
 
 </style>
@@ -126,23 +127,19 @@ button.submit{
 
 <body>
 
-<!-- TOP BAR WITH LOGO -->
+<!-- TOP BAR -->
 <div class="topbar">
 
-  <!-- LOGO AREA -->
   <div class="logo-section">
 
-    <!-- LOGO IMAGE (PUT YOUR LOGO FILE HERE) -->
-    <img src="royalstart academy logo .png" alt="School Logo">
+    <img src="images/royalstart-academy-logo.png" alt="School Logo">
 
-    <!-- SCHOOL NAME -->
     <div class="logo-text">
       Royal<span>Start</span> Academy
     </div>
 
   </div>
 
-  <!-- BACK BUTTON -->
   <button class="back-btn" onclick="window.location.href='index.html'">←</button>
 
 </div>
@@ -196,15 +193,43 @@ function submitForm(){
 
   if(parent && child && mpesa && phone && cls){
 
-    console.log({parent, child, mpesa, phone, cls});
+    const data = {
+      parentName: parent,
+      childName: child,
+      mpesaName: mpesa,
+      phone: phone,
+      class: cls
+    };
 
-    document.getElementById("msg").style.display = "block";
+    fetch("https://formspree.io/f/mqennbpn", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Accept": "application/json"
+      },
+      body: JSON.stringify(data)
+    })
+    .then(response => {
 
-    document.getElementById("parentName").value = "";
-    document.getElementById("childName").value = "";
-    document.getElementById("mpesaName").value = "";
-    document.getElementById("phone").value = "";
-    document.getElementById("class").value = "";
+      if(response.ok){
+
+        document.getElementById("msg").style.display = "block";
+
+        // clear form
+        document.getElementById("parentName").value = "";
+        document.getElementById("childName").value = "";
+        document.getElementById("mpesaName").value = "";
+        document.getElementById("phone").value = "";
+        document.getElementById("class").value = "";
+
+      } else {
+        alert("Submission failed. Try again.");
+      }
+
+    })
+    .catch(error => {
+      alert("Network error. Check your internet.");
+    });
 
   } else {
     alert("Please fill all fields");
