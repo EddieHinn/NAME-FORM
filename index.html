@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Parent Registration - RoyalStart Academy</title>
+
+<style>
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Arial;
+}
+
+:root{
+  --navy:#0b1f4d;
+  --maroon:#701726;
+  --gold:#d6b25e;
+}
+
+body{
+  background:#f5f7fb;
+}
+
+/* TOP BAR */
+.topbar{
+  background:white;
+  padding:12px 20px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  box-shadow:0 2px 10px rgba(0,0,0,0.08);
+}
+
+/* LOGO SECTION */
+.logo-section{
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
+/* LOGO IMAGE */
+.logo-section img{
+  width:45px;
+  height:45px;
+  border-radius:50%;
+  object-fit:cover;
+  border:2px solid var(--gold);
+  background:#eee;
+}
+
+/* SCHOOL NAME */
+.logo-text{
+  font-size:18px;
+  font-weight:700;
+  color:var(--navy);
+}
+
+.logo-text span{
+  color:var(--maroon);
+}
+
+/* BACK BUTTON */
+.back-btn{
+  width:40px;
+  height:40px;
+  border-radius:50%;
+  border:none;
+  background:var(--navy);
+  color:white;
+  font-size:18px;
+  cursor:pointer;
+}
+
+/* FORM CONTAINER */
+.container{
+  max-width:600px;
+  margin:50px auto;
+  background:white;
+  padding:30px;
+  border-radius:15px;
+  box-shadow:0 10px 30px rgba(0,0,0,0.1);
+}
+
+h2{
+  color:var(--navy);
+  margin-bottom:20px;
+}
+
+input, select{
+  width:100%;
+  padding:14px;
+  margin:10px 0;
+  border:1px solid #ddd;
+  border-radius:10px;
+  outline:none;
+}
+
+/* SUBMIT BUTTON */
+button.submit{
+  width:100%;
+  padding:14px;
+  background:var(--gold);
+  border:none;
+  border-radius:50px;
+  font-weight:bold;
+  cursor:pointer;
+  color:var(--navy);
+  margin-top:10px;
+}
+
+/* SUCCESS MESSAGE */
+.success{
+  margin-top:15px;
+  padding:12px;
+  background:#e8fff1;
+  color:green;
+  border-radius:10px;
+  display:none;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- TOP BAR WITH LOGO -->
+<div class="topbar">
+
+  <!-- LOGO AREA -->
+  <div class="logo-section">
+
+    <!-- LOGO IMAGE (PUT YOUR LOGO FILE HERE) -->
+    <img src="images/royalstart academy logo .png" alt="School Logo">
+
+    <!-- SCHOOL NAME -->
+    <div class="logo-text">
+      Royal<span>Start</span> Academy
+    </div>
+
+  </div>
+
+  <!-- BACK BUTTON -->
+  <button class="back-btn" onclick="window.location.href='index.html'">←</button>
+
+</div>
+
+<!-- FORM -->
+<div class="container">
+
+  <h2>Parent Registration Form</h2>
+
+  <input type="text" id="parentName" placeholder="Parent Full Name">
+
+  <input type="text" id="childName" placeholder="Child Full Name">
+
+  <input type="text" id="mpesaName" placeholder="M-Pesa Name Used for Payment">
+
+  <input type="tel" id="phone" placeholder="Phone Number">
+
+  <select id="class">
+    <option value="">Select Class</option>
+    <option>Playgroup</option>
+    <option>PP1</option>
+    <option>PP2</option>
+    <option>Grade 1</option>
+    <option>Grade 2</option>
+    <option>Grade 3</option>
+    <option>Grade 4</option>
+    <option>Grade 5</option>
+    <option>Grade 6</option>
+    <option>Grade 7</option>
+    <option>Grade 8</option>
+    <option>Grade 9</option>
+  </select>
+
+  <button class="submit" onclick="submitForm()">Submit</button>
+
+  <div class="success" id="msg">
+    Form submitted successfully ✔
+  </div>
+
+</div>
+
+<script>
+
+function submitForm(){
+
+  let parent = document.getElementById("parentName").value;
+  let child = document.getElementById("childName").value;
+  let mpesa = document.getElementById("mpesaName").value;
+  let phone = document.getElementById("phone").value;
+  let cls = document.getElementById("class").value;
+
+  if(parent && child && mpesa && phone && cls){
+
+    console.log({parent, child, mpesa, phone, cls});
+
+    document.getElementById("msg").style.display = "block";
+
+    document.getElementById("parentName").value = "";
+    document.getElementById("childName").value = "";
+    document.getElementById("mpesaName").value = "";
+    document.getElementById("phone").value = "";
+    document.getElementById("class").value = "";
+
+  } else {
+    alert("Please fill all fields");
+  }
+}
+
+</script>
+
+</body>
+</html>
